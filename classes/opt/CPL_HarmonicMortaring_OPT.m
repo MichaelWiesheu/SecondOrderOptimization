@@ -20,10 +20,10 @@ classdef CPL_HarmonicMortaring_OPT < OPT_Element & CPL_HarmonicMortaring
         end
 
         function optimizationUpdate(obj, x)
-            obj.CouplingInterface1.generateSpacesAndMeshes();
-            obj.CouplingInterface2.generateSpacesAndMeshes();
-            obj.CouplingInterface1.generateCouplingMatrices();
-            obj.CouplingInterface2.generateCouplingMatrices();
+            % obj.CouplingInterface1.generateSpacesAndMeshes();
+            % obj.CouplingInterface2.generateSpacesAndMeshes();
+            % obj.CouplingInterface1.generateCouplingMatrices();
+            % obj.CouplingInterface2.generateCouplingMatrices();
 
             indAngle = findStructName(obj.OptimizationParameters, "RotationAngle");
             if ~isempty(indAngle)

@@ -808,10 +808,10 @@ classdef IGA_Region < EQS_System
                 args.MarkerSize = 15;
                 args.Color = TUDa_getColor("9b");
             end
-
-            scatter(obj.ControlPoints(args.Indices, 1), obj.ControlPoints(args.Indices, 2), "filled", 'MarkerFaceColor', args.Color, 'SizeData', args.MarkerSize, Marker='o')
+            positions = obj.ControlPoints(args.Indices, 1:2)*[cos(obj.PlotAngle), sin(obj.PlotAngle); -sin(obj.PlotAngle), cos(obj.PlotAngle)];
+            scatter(positions(:,1), positions(:,2), "filled", 'MarkerFaceColor', args.Color, 'SizeData', args.MarkerSize, Marker='o')
             if args.DrawText
-                text(obj.ControlPoints(args.Indices, 1), obj.ControlPoints(args.Indices, 2), string(args.Indices), "HorizontalAlignment", "center", "VerticalAlignment", "middle", "FontSize", args.FontSize);
+                text(positions(:,1), positions(:,2), string(args.Indices), "HorizontalAlignment", "center", "VerticalAlignment", "middle", "FontSize", args.FontSize);
             end
         end
 
