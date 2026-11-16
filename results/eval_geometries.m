@@ -95,8 +95,8 @@ for iOpt = 1:numel(folders)
     ylim([0, 0.055]);
     axis off
     ax = gca;
-    exportgraphics(gcf, ['plots/Pareto' num2str(matlab.lang.makeValidName(string(torque))) '.pdf'], ContentType="vector")
-    exportgraphics(gcf, ['plots/Pareto' num2str(matlab.lang.makeValidName(string(torque))) '.png'])
+    exportgraphics(gcf, ['plots/rotorpics/Pareto' num2str(matlab.lang.makeValidName(string(torque))) '.pdf'], ContentType="vector")
+    exportgraphics(gcf, ['plots/rotorpics/Pareto' num2str(matlab.lang.makeValidName(string(torque))) '.png'])
 
 end
 
