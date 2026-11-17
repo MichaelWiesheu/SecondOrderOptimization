@@ -8,7 +8,7 @@ classdef IGA_Region_OPT_2nd < IGA_Region_OPT & OPT_System_2nd
     methods
         function optimizationUpdate2nd(obj, x)
             % Check if update is necessary!
-            if isempty(obj.lastx_2nd) || any(x~=obj.lastx_2nd)
+            if isempty(obj.lastx_2nd) || any(size(x) ~= size(obj.lastx_2nd)) || any(x~=obj.lastx_2nd)
                 obj.updated2CdP2(x);
                 obj.lastx_2nd = x;
             end
@@ -59,15 +59,17 @@ classdef IGA_Region_OPT_2nd < IGA_Region_OPT & OPT_System_2nd
                     usedParams = usedParams+1;
                     checkParams.(obj.OptimizationParameters(iParam).Name) = x(iParam);
                     % make numerical step size relative to parameter ranges
-                    steps(usedParams) = (obj.OptimizationParameters(iParam).Max - obj.OptimizationParameters(iParam).Min)*1e-5;
+                    steps(usedParams) = (obj.OptimizationParameters(iParam).Max - obj.OptimizationParameters(iParam).Min)*1e-6;
                     indUsedParams = [indUsedParams, iParam];
                 end
             end
 
             obj.d2CdP2 = zeros([size(obj.ControlPoints), obj.NumberOptimizationParameters, obj.NumberOptimizationParameters]);
-            mytimer("d2CdP2", "start");
-            obj.d2CdP2(:,:,indUsedParams,indUsedParams) = getd2CdP2(obj.GeometryFunction, obj.StandardParameters, checkParams, obj.SpacesGeo, steps);
-            mytimer("d2CdP2", "stop");
+            if usedParams > 0
+                mytimer("d2CdP2", "start");
+                obj.d2CdP2(:,:,indUsedParams,indUsedParams) = getd2CdP2(obj.GeometryFunction, obj.StandardParameters, checkParams, obj.SpacesGeo, steps);
+                mytimer("d2CdP2", "stop");
+            end
         end
     end
 end

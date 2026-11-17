@@ -59,7 +59,7 @@ classdef MAT_Magnet_OPT_2nd < MAT_Magnet_OPT & OPT_Element_2nd
                     angle = obj.AngleFunction(x(indAngle));
                     % Numerical evaluation how parameter changes angle
                     Step = (obj.OptimizationParameters(indAngle).Max - obj.OptimizationParameters(indAngle).Min)*1e-4;
-                    dAngledP = (obj.AngleFunction(x(indAngle)+Step) - angle)/Step;
+                    dAngledP = (obj.AngleFunction(x(indAngle)+Step) - obj.AngleFunction(x(indAngle)-Step))/ (2*Step);
                     d2AngledP2 = (obj.AngleFunction(x(indAngle)+Step) - 2*angle + obj.AngleFunction(x(indAngle)-Step))/(Step^2);
                     
                     % d_alpha_d_alpha
@@ -68,7 +68,7 @@ classdef MAT_Magnet_OPT_2nd < MAT_Magnet_OPT & OPT_Element_2nd
                     % d_alpha_dP
                     cont_3 = obj.Mesh.length*dAngledP*z_T'*int_D_DP_d_alpha_gradv_Br_bot(obj.Space, obj.SpaceGeo, obj.Mesh, dCdP, obj);
 
-                    Lxx(indAngle, indAngle, indTorque) = Lxx(indAngle, indAngle, indTorque) + cont_1 + cont_2 + cont_3(indAngle);
+                    Lxx(indAngle, indAngle, indTorque) = Lxx(indAngle, indAngle, indTorque) + cont_1 + cont_2 + 2*cont_3(indAngle);
                 end
                 % mytimer("Br", "stop")
                 

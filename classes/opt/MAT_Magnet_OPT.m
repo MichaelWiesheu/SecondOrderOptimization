@@ -94,10 +94,9 @@ classdef MAT_Magnet_OPT < MAT_Magnet & OPT_Element
                 % change of RHS due to change of magnetization direction
                 if ~isempty(obj.AngleFunction) && ~isempty(obj.AngleParameter)
                     indAngle = findStructName(obj.OptimizationParameters, obj.AngleParameter);
-                    angle = obj.AngleFunction(x(indAngle));
 
                     Step = (obj.OptimizationParameters(indAngle).Max - obj.OptimizationParameters(indAngle).Min)*1e-4;
-                    dAngledP = (obj.AngleFunction(x(indAngle)+Step) - angle)/Step;
+                    dAngledP = (obj.AngleFunction(x(indAngle)+Step) - obj.AngleFunction(x(indAngle)-Step))/ (2*Step);
 
                     Lx(indTorque, indAngle) = Lx(indTorque, indAngle) + obj.Mesh.length* dAngledP.* z_Torque'* int_d_dalpha_gradv_Br_bot(obj.Space, obj.Mesh, obj);
                 end
