@@ -62,14 +62,14 @@ PhaseW = EXC_CurrentSine_OPT_2nd(StatorWindings, phaseDefW, I0, pp, 2/3*pi, phas
 
 %% Coupling
 Coupling = CPL_HarmonicMortaring_OPT_2nd(Rotor, 2, Stator, 2);
-% Coupling.setHarmonics("automatic", "SymmetryType", "antiperiodic");
+Coupling.setHarmonics("automatic", "SymmetryType", "antiperiodic");
 
-nharm = 26;
-mult = paramsRotor.POLES;
-% Sinus and Cosinus values: 2, 6, 10, 14, ...
-SinValues = mult/2:mult:mult*nharm;
-CosValues = mult/2:mult:mult*nharm;
-Coupling.setHarmonics("manual", "SinValues", SinValues,"CosValues", CosValues);
+% nharm = 26;
+% mult = paramsRotor.POLES;
+% % Sinus and Cosinus values: 2, 6, 10, 14, ...
+% SinValues = mult/2:mult:mult*nharm;
+% CosValues = mult/2:mult:mult*nharm;
+% Coupling.setHarmonics("manual", "SinValues", SinValues,"CosValues", CosValues);
 
 %%
 Rotor.resetOptimizationResponses();
@@ -105,7 +105,7 @@ optiPoints =    {367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 354, 394, 395
 optiPointsSym = {246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 233, 273, 274, 275, 276, 271, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 282, 333};
 
 for iPoint = 1:numel(optiPoints)
-    Rotor.addOptimizationControlPointOffset("CP"+num2str(iPoint), [optiPoints{iPoint}, optiPointsSym{iPoint}],"r", 0, -1.5e-3, 0)
+    Rotor.addOptimizationControlPointOffset("CP"+num2str(iPoint), [optiPoints{iPoint}, optiPointsSym{iPoint}], "r", 0, -1.5e-3, 0)
 end
 
 
@@ -126,7 +126,7 @@ Coupling.addOptimizationResponse("TorqueMEAN");
 %%
 Motor = PMSM_MotorClass_OPT_2nd(Rotor, Stator, Coupling);
 Motor.OptimizationAngles = deg2rad([0:1:29]);
-Motor.NewtonTolerance = 1e-18;
+Motor.NewtonTolerance = 1e-16;
 
 %%
 Motor.resetOptimizationConstraints();

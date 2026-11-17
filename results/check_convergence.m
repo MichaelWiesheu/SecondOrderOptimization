@@ -6,8 +6,8 @@ addpath(genpath("../"));
 %%
 [srfRotor, regionsRotor, boundariesRotor, paramsRotor, magRotor] = GEO_IPMrotor_V_1(MA=150, POLES=4, preview=false);
 % Discretization
-Rotor = IGA_RegionMagnetic_OPT_2nd([3, 3], [2,2], 0.035);
-% Rotor = IGA_RegionMagnetic_OPT_2nd([4, 4], [2,2], 0.035);
+% Rotor = IGA_RegionMagnetic_OPT_2nd([3, 3], [2,2], 0.035);
+Rotor = IGA_RegionMagnetic_OPT_2nd([4, 4], [2,2], 0.035);
 Rotor.importSurface(srfRotor, regionsRotor, boundariesRotor);
 % Materials
 Rotor.resetMaterials();
@@ -23,8 +23,8 @@ IGA_BCantiPeriodic(Rotor, 3, 4);
 %% Stator
 [srfStator, regionsStator, boundariesStator, paramsStator] = GEO_DISstator_2(preview=false);
 % Discretization
-% Stator = IGA_RegionMagnetic_OPT_2nd([3, 3], [2,2], 0.035);
-Stator = IGA_RegionMagnetic_OPT_2nd([2, 2], [2,2], 0.035);
+Stator = IGA_RegionMagnetic_OPT_2nd([3, 3], [2,2], 0.035);
+% Stator = IGA_RegionMagnetic_OPT_2nd([2, 2], [2,2], 0.035);
 Stator.importSurface(srfStator, regionsStator, boundariesStator);
 % Materials
 Stator.resetMaterials();
@@ -65,13 +65,13 @@ PhaseW = EXC_CurrentSine_OPT_2nd(StatorWindings, phaseDefW, I0, pp, 2/3*pi, phas
 %% Coupling
 Coupling = CPL_HarmonicMortaring_OPT_2nd(Rotor, 2, Stator, 2);
 Coupling.setHarmonics("automatic", "SymmetryType", "antiperiodic");
-
-% nharm = 26;
-% mult = paramsRotor.POLES;
-% % Sinus and Cosinus values: 2, 6, 10, 14, ...
-% SinValues = mult/2:mult:mult*nharm;
-% CosValues = mult/2:mult:mult*nharm;
-% Coupling.setHarmonics("manual", "SinValues", SinValues,"CosValues", CosValues);
+% 
+% % nharm = 26;
+% % mult = paramsRotor.POLES;
+% % % Sinus and Cosinus values: 2, 6, 10, 14, ...
+% % SinValues = mult/2:mult:mult*nharm;
+% % CosValues = mult/2:mult:mult*nharm;
+% % Coupling.setHarmonics("manual", "SinValues", SinValues,"CosValues", CosValues);
 
 %%
 Rotor.resetOptimizationResponses();
@@ -129,7 +129,7 @@ Coupling.addOptimizationResponse("TorqueMEAN");
 Motor = PMSM_MotorClass_OPT_2nd(Rotor, Stator, Coupling);
 Motor.OptimizationAngles = deg2rad([0:1:29]);
 % Motor.OptimizationAngles = deg2rad([0, 10]);
-Motor.NewtonTolerance = 1e-18;
+Motor.NewtonTolerance = 1e-16;
 
 %%
 Motor.resetOptimizationConstraints();
@@ -188,7 +188,7 @@ DiagonalityError = norm(H_ana-H_ana', 'fro')/norm(H_ana, 'fro');
 %% convergence check
 rng(42)
 d = rand(size(x0norm));
-hs = logspace(-1, -6, 11);
+hs = logspace(-1, -7, 13);
 E = zeros(size(hs));
 E1st = zeros(size(hs));
 
@@ -207,11 +207,11 @@ clf
 hold on
 plot(hs, E)
 plot(hs, E1st, "LineStyle", "--");
-plot(hs, 1e8*hs.^3)
+plot(hs, 1e2*hs.^3)
 plot(hs, 4e3*hs.^2)
 grid on
 set(gca, 'XScale', 'log')
 set(gca, 'YScale', 'log')
-xlim([1e-6,1e-1])
+xlim([1e-7,1e-1])
 
 %%
