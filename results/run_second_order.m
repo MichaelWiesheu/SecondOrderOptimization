@@ -112,7 +112,8 @@ Stator.addOptimizationResponse("Torque");
 
 Stator.addOptimizationParameter("Phase0", 0, -deg2rad(20), deg2rad(20));
 
-Rotor.setGeometryFunction(@GEO_IPMrotor_V_1);
+Rotor.setGeometryFunction(@GEO_IPMrotor_V_1_weights);
+% Rotor.setGeometryFunction(@GEO_IPMrotor_V_1);
 
 Coupling.resetOptimizationResponses();
 Coupling.addOptimizationResponse("Torque");
@@ -150,3 +151,5 @@ opts.StepTolerance = 1e-10;
 opts.BarrierParamUpdate = 'monotone';
 
 xopt = Motor.optimize([], opts);
+
+mytimer(Motor.SaveDirectory + "/Timings.txt", "save");

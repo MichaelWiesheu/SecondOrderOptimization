@@ -1,7 +1,10 @@
 clear; close all; clc;
 
 %%
-DIR = 'plots/second-order-pareto/';
+% DIR = 'plots/second-order-pareto/';
+DIR = 'plots/second-order-pareto-warm1e3/';
+% DIR = 'plots/verify/';
+% DIR = 'plots/second-order-pareto-cold5/';
 names = dir(DIR);
 names(1:2) = [];
 
@@ -15,6 +18,13 @@ time = zeros(numel(names), 1);
 %%
 for iName = 1:numel(names)
     optHist = load([DIR, names(iName).name, '/OptimizationHistory.mat']).OptimizationHistory;
+    % fOpt = vertcat(optHist.firstorderopt);
+    % indMin = find(fOpt < 1e-3, 1, "first");
+    % if isempty(indMin)
+    %     indMin = length(optHist);
+    % end
+    % optHist = optHist(1:indMin);
+
     fval(iName) = optHist(end).fval;
     cost(iName) = optHist(end).Responses(3).Value;
     torque(iName) = optHist(end).Responses(14).Value;

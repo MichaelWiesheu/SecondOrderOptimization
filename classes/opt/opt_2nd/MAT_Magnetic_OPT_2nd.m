@@ -70,7 +70,7 @@ classdef MAT_Magnetic_OPT_2nd < MAT_Magnetic_OPT & OPT_Element_2nd
                     %         obj.SpacesGeo, obj.SpacesGeoEval, obj.Meshes, obj.MeshesEval, z_T, obj.dCdP, patches)';
                 else
                     % first contribution
-                    dT = - obj.Mesh.length*int_D_DY_DP_gradu_u_nu_gradv_v(obj.Space, obj.Space, obj.SpaceGeo, obj.Mesh, y, z_T, dCdP, obj, 1) ...;
+                    dT = - obj.Mesh.length*int_D_DY_DP_gradu_u_nu_gradv_v(obj.Space, obj.Space, obj.SpaceGeo, obj.Mesh, y, z_T, dCdP, obj, 1) ...
                          - obj.Mesh.length*int_D_DP_gradu_nu_gradv_v(obj.Space, obj.Space, obj.SpaceGeo, obj.Mesh, y, z_T, dCdP, obj, 1);
                     % dT = dT - int_D_DY_DP_gradu_u_nu_gradv_v_mp_eval(obj.Spaces, obj.SpacesEval, obj.Spaces, obj.SpacesEval, ...
                     %     obj.SpacesGeo, obj.SpacesGeoEval, obj.Meshes, obj.MeshesEval, y, z_T, obj.dCdP, mat, obj.Length, patches)';

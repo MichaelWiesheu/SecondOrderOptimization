@@ -1,7 +1,7 @@
 function [accTime, lastTime] = mytimer(name, status)
     arguments
         name string = ""
-        status {mustBeMember(status, ["start", "stop", "print"])} = "print";
+        status {mustBeMember(status, ["start", "stop", "print", "save"])} = "print";
     end
     persistent timerStruct;
 
@@ -45,6 +45,14 @@ function [accTime, lastTime] = mytimer(name, status)
             Calls = vertcat(timerStruct.Calls);
             timerTable = table(TimerName, LastTime, AccumulateTime, AverageTime, Calls);
             disp(timerTable);
+        case "save"
+            TimerName = vertcat(timerStruct.Name);
+            LastTime = vertcat(timerStruct.LastTime);
+            AccumulateTime = vertcat(timerStruct.AccumulateTime);
+            AverageTime = vertcat(timerStruct.AccumulateTime)./vertcat(timerStruct.Calls);
+            Calls = vertcat(timerStruct.Calls);
+            timerTable = table(TimerName, LastTime, AccumulateTime, AverageTime, Calls);
+            writetable(timerTable, name, "Delimiter", "\t");
     end
 
     if nargout

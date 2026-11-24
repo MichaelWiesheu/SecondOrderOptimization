@@ -158,7 +158,7 @@ lambda.ineqnonlin = zeros(Motor.NumberOptimizationConstraints, 1);
 H_ana = Motor.hessian_objectives(x0norm, lambda);
 
 %%
-DiagonalityError = norm(H_ana-H_ana', 'fro')/norm(H_ana, 'fro');
+SymmetryError = norm(H_ana-H_ana', 'fro')/norm(H_ana, 'fro');
 
 %%
 H_num = zeros(size(H_ana));
@@ -175,7 +175,7 @@ for iParam = 1:numel(x0norm)
 end
 
 %%
-DiagonalityErrorNum = norm(H_num-H_num', 'fro')/norm(H_num, 'fro');
+SymmetryErrorNum = norm(H_num-H_num', 'fro')/norm(H_num, 'fro');
 
 RelativeError = norm(H_ana-H_num, 'fro')/norm(H_ana, 'fro');
 

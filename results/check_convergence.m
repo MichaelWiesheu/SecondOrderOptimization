@@ -1,4 +1,4 @@
-% clc; clear all; close all;
+clc; clear all; close all;
 restoredefaultpath
 
 addpath(genpath("../"));
@@ -6,7 +6,7 @@ addpath(genpath("../"));
 %%
 [srfRotor, regionsRotor, boundariesRotor, paramsRotor, magRotor] = GEO_IPMrotor_V_1(MA=150, POLES=4, preview=false);
 % Discretization
-% Rotor = IGA_RegionMagnetic_OPT_2nd([3, 3], [2,2], 0.035);
+% Rotor = IGA_RegionMagnetic_OPT_2nd([1, 1], [2,2], 0.035);
 Rotor = IGA_RegionMagnetic_OPT_2nd([4, 4], [2,2], 0.035);
 Rotor.importSurface(srfRotor, regionsRotor, boundariesRotor);
 % Materials
@@ -23,8 +23,8 @@ IGA_BCantiPeriodic(Rotor, 3, 4);
 %% Stator
 [srfStator, regionsStator, boundariesStator, paramsStator] = GEO_DISstator_2(preview=false);
 % Discretization
+% Stator = IGA_RegionMagnetic_OPT_2nd([1, 1], [2,2], 0.035);
 Stator = IGA_RegionMagnetic_OPT_2nd([3, 3], [2,2], 0.035);
-% Stator = IGA_RegionMagnetic_OPT_2nd([2, 2], [2,2], 0.035);
 Stator.importSurface(srfStator, regionsStator, boundariesStator);
 % Materials
 Stator.resetMaterials();
@@ -208,10 +208,20 @@ hold on
 plot(hs, E)
 plot(hs, E1st, "LineStyle", "--");
 plot(hs, 1e2*hs.^3)
-plot(hs, 4e3*hs.^2)
+plot(hs, 5e1*hs.^2)
 grid on
 set(gca, 'XScale', 'log')
 set(gca, 'YScale', 'log')
 xlim([1e-7,1e-1])
 
 %%
+
+deg2 = (5e1*hs.^2)';
+deg3 = (1e2*hs.^3)';
+steps = hs';
+Err2 = E';
+Err1 = E1st';
+
+T = table(steps, Err1, Err2, deg2, deg3);
+
+% writetable(T, "TaylorTest.txt");

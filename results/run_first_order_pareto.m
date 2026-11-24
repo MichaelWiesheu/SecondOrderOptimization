@@ -112,7 +112,7 @@ Stator.addOptimizationResponse("Torque");
 
 Stator.addOptimizationParameter("Phase0", 0, -deg2rad(20), deg2rad(20));
 
-Rotor.setGeometryFunction(@GEO_IPMrotor_V_1);
+Rotor.setGeometryFunction(@GEO_IPMrotor_V_1_weights);
 
 Coupling.resetOptimizationResponses();
 Coupling.addOptimizationResponse("Torque");
@@ -121,6 +121,8 @@ Coupling.addOptimizationResponse("TorqueMEAN");
 
 %%
 meanTorques = {0.565:-0.01:0.45, 0.585:0.01:0.7};
+
+
 for direction = 1:2
     OptimizationHistory = load("plots/first-order/OptimizationHistory.mat").OptimizationHistory;
     x_init = vertcat(OptimizationHistory(end).Parameters.Value);
@@ -151,9 +153,15 @@ for direction = 1:2
         Motor.addOptimizationConstraint("RotorConstraints9", "<", 0)
         
         opts.OptimalityTolerance = 1e-3;
+        opts.StepTolerance = 1e-10;
         opts.InitBarrierParam = 1e-5;
         opts.BarrierParamUpdate = 'monotone';
+
+        mytimer("reset");
         
         x_init = Motor.optimize(x_init, opts);
+        % Motor.optimize([], opts);
+
+        mytimer(Motor.SaveDirectory + "/Timings.txt", "save");
     end
 end
