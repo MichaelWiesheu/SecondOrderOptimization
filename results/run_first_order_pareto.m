@@ -122,7 +122,6 @@ Coupling.addOptimizationResponse("TorqueMEAN");
 %%
 meanTorques = {0.565:-0.01:0.45, 0.585:0.01:0.7};
 
-
 for direction = 1:2
     OptimizationHistory = load("plots/first-order/OptimizationHistory.mat").OptimizationHistory;
     x_init = vertcat(OptimizationHistory(end).Parameters.Value);

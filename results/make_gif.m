@@ -158,8 +158,8 @@ for iHist = 1:numel(OptHist)
     Motor.plotGeometry("FocusFigure", false);
     axis off
     axis tight
-    xlim([0, 0.06])
-    ylim([0, 0.06])
+    xlim([0, 0.055])
+    ylim([0, 0.055])
     title("Iteration " + num2str(iter))
     write2gif(gcf, iHist, "FileName", "plots/temp/test.gif")
 end

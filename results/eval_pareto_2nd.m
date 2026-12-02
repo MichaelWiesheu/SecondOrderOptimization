@@ -1,10 +1,8 @@
 clear; close all; clc;
 
 %%
-% DIR = 'plots/second-order-pareto/';
-DIR = 'plots/second-order-pareto-warm1e3/';
-% DIR = 'plots/verify/';
-% DIR = 'plots/second-order-pareto-cold5/';
+DIR = 'plots/second-order-pareto/';
+% DIR = 'plots/second-order-pareto-cold/';
 names = dir(DIR);
 names(1:2) = [];
 
@@ -42,7 +40,7 @@ stepsizeInit =      vertcat(InitialOptimizationHistory.stepsize);
 T = table(iterInit, fvalInit, firstorderoptInit, stepsizeInit, 'VariableNames', {'iter', 'fval', 'firstorderopt', 'stepsize'});
 writetable(T, "plots/SecondOrder.txt");
 
-% %% add to all values if initial values should be included
+%% add to all values if initial values should be included
 % fval(end+1) = InitialOptimizationHistory(end).fval;
 % cost(end+1) = InitialOptimizationHistory(end).Responses(3).Value;
 % torque(end+1) = InitialOptimizationHistory(end).Responses(14).Value;

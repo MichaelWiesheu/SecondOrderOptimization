@@ -1,8 +1,7 @@
 clear; close all; clc;
 
 %%
-% DIR = 'plots/first-order-pareto/';
-DIR = 'plots/first-order-pareto-warm1e3/';
+DIR = 'plots/first-order-pareto/';
 % DIR = 'plots/first-order-pareto-cold/';
 names = dir(DIR);
 names(1:2) = [];
@@ -17,13 +16,6 @@ time = zeros(numel(names), 1);
 %%
 for iName = 1:numel(names)
     optHist = load([DIR, names(iName).name, '/OptimizationHistory.mat']).OptimizationHistory;
-    % fOpt = vertcat(optHist.firstorderopt);
-    % indMin = find(fOpt < 1e-3, 1, "first");
-    % if isempty(indMin)
-    %     indMin = length(optHist);
-    % end
-    % optHist = optHist(1:indMin);
-
     fval(iName) = optHist(end).fval;
     cost(iName) = optHist(end).Responses(3).Value;
     torque(iName) = optHist(end).Responses(14).Value;
@@ -41,7 +33,7 @@ stepsizeInit =      vertcat(InitialOptimizationHistory.stepsize);
 T = table(iterInit, fvalInit, firstorderoptInit, stepsizeInit, 'VariableNames', {'iter', 'fval', 'firstorderopt', 'stepsize'});
 writetable(T, "plots/FirstOrder.txt");
 
-% %% add to all values if initial values should be included
+%% add to all values if initial values should be included
 % fval(end+1) = InitialOptimizationHistory(end).fval;
 % cost(end+1) = InitialOptimizationHistory(end).Responses(3).Value;
 % torque(end+1) = InitialOptimizationHistory(end).Responses(14).Value;
@@ -62,6 +54,7 @@ SumTimeHours = sum(time)/3600;
 
 %%
 figure
+hold on
 scatter(torque, cost)
 %%
 saveTable = table(cost, fval, torque, iter, funccount);

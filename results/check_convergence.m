@@ -1,5 +1,5 @@
-clc; clear all; close all;
-restoredefaultpath
+% clc; clear all; close all;
+% restoredefaultpath
 
 addpath(genpath("../"));
 
@@ -65,13 +65,6 @@ PhaseW = EXC_CurrentSine_OPT_2nd(StatorWindings, phaseDefW, I0, pp, 2/3*pi, phas
 %% Coupling
 Coupling = CPL_HarmonicMortaring_OPT_2nd(Rotor, 2, Stator, 2);
 Coupling.setHarmonics("automatic", "SymmetryType", "antiperiodic");
-% 
-% % nharm = 26;
-% % mult = paramsRotor.POLES;
-% % % Sinus and Cosinus values: 2, 6, 10, 14, ...
-% % SinValues = mult/2:mult:mult*nharm;
-% % CosValues = mult/2:mult:mult*nharm;
-% % Coupling.setHarmonics("manual", "SinValues", SinValues,"CosValues", CosValues);
 
 %%
 Rotor.resetOptimizationResponses();
@@ -162,29 +155,6 @@ lambda.ineqnonlin = zeros(Motor.NumberOptimizationConstraints, 1);
 
 H_ana = Motor.hessian_objectives(x0norm, lambda);
 
-%%
-DiagonalityError = norm(H_ana-H_ana', 'fro')/norm(H_ana, 'fro');
-
-%%
-% H_num = zeros(size(H_ana));
-% steps = (Motor.UpperBounds - Motor.LowerBounds)*1e-4;
-% 
-% for iParam = 1:numel(x0norm)
-%     Step = steps(iParam);
-%     x1norm = x0norm;
-%     x1norm(iParam) = x1norm(iParam) + Step;
-% 
-%     [~, gradf1] = Motor.objective_function(x1norm);
-%     H_num(:, iParam) = (gradf1-gradf0)'/Step;
-%     iParam
-% end
-
-%%
-% DiagonalityErrorNum = norm(H_num-H_num', 'fro')/norm(H_num, 'fro');
-% 
-% RelativeError = norm(H_ana-H_num, 'fro')/norm(H_ana, 'fro');
-
-
 %% convergence check
 rng(42)
 d = rand(size(x0norm));
@@ -202,7 +172,7 @@ end
 
 %%
 
-figure(3)
+figure()
 clf
 hold on
 plot(hs, E)
@@ -224,4 +194,4 @@ Err1 = E1st';
 
 T = table(steps, Err1, Err2, deg2, deg3);
 
-% writetable(T, "TaylorTest.txt");
+writetable(T, "plots/TaylorTest.txt");

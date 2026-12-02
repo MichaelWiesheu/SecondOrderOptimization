@@ -62,14 +62,13 @@ PhaseW = EXC_CurrentSine_OPT_2nd(StatorWindings, phaseDefW, I0, pp, 2/3*pi, phas
 
 %% Coupling
 Coupling = CPL_HarmonicMortaring_OPT_2nd(Rotor, 2, Stator, 2);
-Coupling.setHarmonics("automatic", "SymmetryType", "antiperiodic");
 
-% nharm = 26;
-% mult = paramsRotor.POLES;
-% % Sinus and Cosinus values: 2, 6, 10, 14, ...
-% SinValues = mult/2:mult:mult*nharm;
-% CosValues = mult/2:mult:mult*nharm;
-% Coupling.setHarmonics("manual", "SinValues", SinValues,"CosValues", CosValues);
+nharm = 26;
+mult = paramsRotor.POLES;
+% Sinus and Cosinus values: 2, 6, 10, 14, ...
+SinValues = mult/2:mult:mult*nharm;
+CosValues = mult/2:mult:mult*nharm;
+Coupling.setHarmonics("manual", "SinValues", SinValues,"CosValues", CosValues);
 
 %%
 Rotor.resetOptimizationResponses();

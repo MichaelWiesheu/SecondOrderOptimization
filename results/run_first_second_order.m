@@ -112,7 +112,7 @@ Stator.addOptimizationResponse("Torque");
 
 Stator.addOptimizationParameter("Phase0", 0, -deg2rad(20), deg2rad(20));
 
-Rotor.setGeometryFunction(@GEO_IPMrotor_V_1);
+Rotor.setGeometryFunction(@GEO_IPMrotor_V_1_weights);
 
 Coupling.resetOptimizationResponses();
 Coupling.addOptimizationResponse("Torque");
@@ -147,6 +147,7 @@ Motor.addOptimizationConstraint("RotorConstraints9", "<", 0)
 %%
 opts.OptimalityTolerance = 1e-6;
 opts.StepTolerance = 1e-10;
+opts.InitBarrierParam = 1e-3;
 opts.BarrierParamUpdate = 'monotone';
 
 OptimizationHistory = load("plots/first-order/OptimizationHistory.mat").OptimizationHistory;
